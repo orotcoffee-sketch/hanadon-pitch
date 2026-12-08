@@ -299,6 +299,238 @@ h2{font-size:clamp(28px,min(3.6vw,6vh),58px)}
 .qrs img{width:72px;background:#fff;padding:6px;border-radius:10px;image-rendering:pixelated}
 .qrs b{display:block}
 .qrs span{font-size:12px;color:var(--mut);overflow-wrap:anywhere}
+/* ===== S8 strength tour ===== */
+.s8 .body{grid-template-columns:minmax(0,1fr) auto minmax(0,.8fr);align-items:center}
+.tourph{height:min(64vh,580px);width:auto;transform:rotateY(-14deg) rotateX(4deg);animation:bob 6s ease-in-out infinite}
+.tourph .screen img{width:100%;max-width:none;transition:transform 1.1s cubic-bezier(.7,0,.2,1)}
+.s8 .stage3d{position:relative}
+.s8 .call{left:auto;right:-18%;top:18%;opacity:0;scale:.6}
+.s8 .call.pop{opacity:1;scale:1}
+.fp{position:relative;min-height:min(46vh,380px)}
+.fx{position:absolute;inset:0;display:grid;align-content:center;gap:10px;opacity:0;transform:translateY(24px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.fx.cur{opacity:1;transform:none}
+.fx small{font-size:clamp(14px,1.2vw,17px);font-weight:700;color:var(--mut)}
+.fx .num{font-size:clamp(64px,min(8vw,14vh),136px);color:var(--red)}
+.fx .num small{font-size:.3em;color:inherit;margin-left:.05em}
+.fx b{font-size:clamp(20px,1.9vw,28px);letter-spacing:-.02em;line-height:1.3}
+.fx p{margin:0;color:var(--mut);font-size:clamp(14px,1.2vw,17px)}
+.fx .hb{font-size:13px}
+.fx .hb span:first-child{background:none!important;height:auto;width:auto!important}
+.fx.cur .hb span:nth-child(2){width:var(--w)!important}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:4px;counter-reset:t}
+.tl li{display:grid;grid-template-columns:2em minmax(0,1fr);align-items:center;gap:8px;padding:9px 12px;border-radius:12px;font-weight:700;font-size:clamp(14px,1.15vw,17px);color:#aaa;transition:background .4s,color .4s;position:relative;overflow:hidden}
+.tl li::before{counter-increment:t;content:counter(t,decimal-leading-zero);font-size:12px;font-weight:800}
+.tl li.cur{background:var(--ink);color:#fff}
+.tl li.cur::after{content:"";position:absolute;left:0;bottom:0;height:3px;background:var(--red);animation:fillx var(--T,3.4s) linear forwards}
+.tl li.done{color:var(--ink)}
+@keyframes fillx{from{width:0}to{width:100%}}
+/* ===== S9 convenience demo ===== */
+.s9 .body{grid-template-columns:minmax(0,1fr) auto minmax(0,.8fr);align-items:center}
+.s9 .dph{height:min(66vh,600px);width:auto;transform:rotateY(-12deg) rotateX(4deg)}
+.dph .screen{position:relative}
+.dph .bgshot{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 1.4s cubic-bezier(.6,0,.2,1)}
+.s9[data-p="1"] .bgshot,.s9[data-p="2"] .bgshot{transform:translateY(-6%)}
+.oldbar{position:absolute;left:0;right:0;height:15%;background:repeating-linear-gradient(135deg,#9a9a9a 0 8px,#8a8a8a 8px 16px);display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px;transition:transform .9s cubic-bezier(.6,0,.2,1),opacity .9s;opacity:1}
+.oldbar.top{top:0}.oldbar.bot{bottom:0}
+.s9[data-p="1"] .oldbar.top{transform:translateY(-110%)}
+.s9[data-p="1"] .oldbar.bot{transform:translateY(110%)}
+.s9[data-p="2"] .oldbar,.s9[data-p="3"] .oldbar,.s9[data-p="4"] .oldbar{opacity:0}
+.zone{position:absolute;left:-20%;right:-20%;bottom:-25%;height:55%;border-radius:50%;background:radial-gradient(closest-side,rgba(228,0,43,.35),rgba(228,0,43,0));opacity:0;transition:opacity .6s}
+.s9[data-p="2"] .zone{opacity:1}
+.cta{position:absolute;left:5%;right:5%;bottom:3%;height:9%;border-radius:999px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 6% 0 8%;font-size:13px;box-shadow:0 10px 24px -8px rgba(228,0,43,.7);transform:translateY(160%);transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
+.cta span{background:#fff;color:var(--red);font-weight:800;border-radius:999px;padding:3px 10px;font-size:12px}
+.s9[data-p="2"] .cta,.s9[data-p="3"] .cta{transform:none}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:18px 18px 0 0;padding:14px 12px 16px;display:grid;gap:7px;box-shadow:0 -14px 30px -10px rgba(0,0,0,.35);transform:translateY(105%);transition:transform .6s cubic-bezier(.2,.9,.2,1)}
+.sheet h5{margin:0 0 4px;font-size:14px}
+.ways5 div{border:1.5px solid #e2e2e2;border-radius:10px;padding:8px 10px;font-size:12.5px;font-weight:700;opacity:0;transform:translateX(30px);transition:.4s}
+.ways5 div.pick{border-color:var(--red);color:var(--red)}
+.s9[data-p="3"] .ways5{transform:none}
+.s9[data-p="3"] .ways5 div{opacity:1;transform:none}
+.ways5 div:nth-child(3){transition-delay:.1s}.ways5 div:nth-child(4){transition-delay:.2s}.ways5 div:nth-child(5){transition-delay:.3s}.ways5 div:nth-child(6){transition-delay:.4s}
+.s9[data-p="4"] .form3{transform:none}
+.form3 .in{height:34px;border:1.5px solid #ddd;border-radius:8px;display:flex;align-items:center;padding:0 10px;font-size:12.5px;color:#999}
+.form3 .in.typed{color:var(--ink);border-color:var(--ink);font-weight:600}
+.form3 .sub{height:36px;border-radius:8px;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center;font-size:13px}
+.form3 .ok{position:absolute;inset:0;background:rgba(255,255,255,.95);display:grid;place-items:center;font-size:20px;font-weight:900;color:var(--red);border-radius:18px 18px 0 0;opacity:0;transition:opacity .4s}
+.form3.done .ok{opacity:1}
+.finger{position:absolute;width:34px;height:34px;border-radius:50%;border:3px solid var(--ink);background:rgba(255,255,255,.5);left:50%;top:110%;transition:left .6s,top .6s;pointer-events:none}
+.finger.tap{animation:tapf .5s}
+@keyframes tapf{50%{transform:scale(.7);background:rgba(228,0,43,.5)}}
+.dsteps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.dsteps li{border-left:4px solid var(--line);padding:8px 0 8px 16px;transition:border-color .4s,opacity .4s;opacity:.35}
+.dsteps li b{display:block;font-size:clamp(17px,1.6vw,24px);letter-spacing:-.02em}
+.dsteps li span{font-size:clamp(13px,1.1vw,16px);color:var(--mut)}
+.dsteps li.cur{border-color:var(--red);opacity:1}
+.dstat{position:relative;min-height:200px}
+.dstat div{position:absolute;inset:0;display:grid;align-content:center;gap:6px;opacity:0;transform:scale(.85);transition:.5s}
+.dstat div.cur{opacity:1;transform:none}
+.dstat .num{font-size:clamp(52px,min(6vw,11vh),104px);color:var(--red)}
+.dstat .num em{font-style:normal;color:#bbb;font-size:.6em;margin-right:.1em}
+.dstat .num i{font-style:normal;font-size:.35em}
+.dstat small{font-size:clamp(14px,1.2vw,17px);font-weight:700;color:var(--mut)}
+/* ===== S10 big question ===== */
+.s10 .body{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;align-items:stretch;gap:clamp(16px,3vh,32px)}
+.bigq{position:absolute;inset:0;z-index:5;background:var(--bg);display:grid;place-content:center;text-align:center;font-weight:900;letter-spacing:-.04em;line-height:1.05;font-size:clamp(48px,min(9vw,16vh),168px);transition:opacity .8s,transform 1s cubic-bezier(.6,0,.2,1)}
+.bigq span{display:block}
+.bigq span:last-child{color:var(--red)}
+.js .s10 .bigq span{opacity:0;transform:translateY(40px);transition:.7s}
+.js .s10.on .bigq span{opacity:1;transform:none}
+.js .s10.on .bigq span:last-child{transition-delay:.35s}
+.s10.qd .bigq{opacity:0;transform:scale(.6) translateY(-30vh);pointer-events:none}
+.js .s10 .rv.late{opacity:0;transform:translateY(24px)}
+.js .s10.qd .rv.late{opacity:1;transform:none}
+.js .s10 .w>span{transform:translateY(105%)}
+.js .s10.qd .w>span{transform:none}
+.hyps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
+.hy{background:var(--soft);border-radius:20px;padding:clamp(16px,2vw,28px);display:grid;gap:8px;grid-template-rows:auto auto auto minmax(80px,1fr)}
+.hy small{font-weight:800;color:var(--red)}
+.hy b{font-size:clamp(20px,1.9vw,28px);letter-spacing:-.02em;line-height:1.25}
+.hy span{color:var(--mut);font-size:clamp(14px,1.2vw,17px)}
+.hv{display:flex;gap:10px;align-items:flex-end;height:100%;min-height:80px;margin-top:10px}
+.hv i{flex:1;background:#d4d4d4;border-radius:6px 6px 0 0;height:0;transition:height 1s calc(var(--d,0s) + .4s)}
+.hv i.r{background:var(--red)}
+.s10.qd .hv i{height:var(--h)}
+.hv.dn i{height:0}
+.s10.qd .hv.dn i:nth-child(1){height:25%}.s10.qd .hv.dn i:nth-child(2){height:45%}.s10.qd .hv.dn i:nth-child(3){height:65%}.s10.qd .hv.dn i:nth-child(4){height:90%}
+.bridge{margin:0;font-size:clamp(18px,1.8vw,26px);border-top:3px solid var(--ink);padding-top:14px}
+.bridge .arr{color:var(--red);font-weight:900;display:inline-block;animation:nudge 1.2s infinite}
+@keyframes nudge{50%{transform:translateX(8px)}}
+/* ===== S11 data tools ===== */
+.s11t{background:radial-gradient(circle at 50% 50%,#1a1a1a,#0a0a0a 70%)}
+.s11t::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:26px 26px;pointer-events:none}
+.tech{position:relative;min-height:0;height:100%}
+.wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.wires path{fill:none;stroke:var(--red);stroke-width:.35;stroke-dasharray:1 1.2;vector-effect:non-scaling-stroke;stroke-width:2;stroke-dashoffset:0;opacity:0;transition:opacity .6s 1.3s}
+.s11t.on .wires path{opacity:.9;animation:flow 1.2s linear infinite}
+.wires path.out{stroke:#fff}
+@keyframes flow{to{stroke-dashoffset:-20}}
+.twin{position:absolute;left:38%;top:12%;width:26%;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 30px 80px -20px rgba(228,0,43,.45),0 0 0 1px rgba(255,255,255,.2);transform:perspective(1400px) rotateY(-8deg);transition:transform 1.2s}
+.twin .chrome{height:18px;background:#ececec;display:flex;gap:5px;align-items:center;padding:0 8px}
+.twin .chrome i{width:7px;height:7px;border-radius:50%;background:#c9c9c9}
+.tagb{position:absolute;font-size:10px;font-weight:800;background:var(--red);color:#fff;padding:2px 7px;border-radius:999px;opacity:0;scale:.4;transition:opacity .4s,scale .5s cubic-bezier(.3,1.6,.5,1)}
+.t1{left:62%;top:22%}.t2{left:8%;top:62%}.t3{left:44%;top:78%}.t4{left:72%;top:56%}
+.s11t.on .tagb{opacity:1;scale:1}
+.s11t.on .t1{transition-delay:1.8s}.s11t.on .t2{transition-delay:2s}.s11t.on .t3{transition-delay:2.2s}.s11t.on .t4{transition-delay:2.4s}
+.glassd{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:16px}
+.node{position:absolute;width:21%;padding:12px 14px;display:grid;gap:2px;opacity:0;transform:translateX(-40px) scale(.9);transition:opacity .6s var(--d),transform .8s cubic-bezier(.2,.9,.2,1) var(--d)}
+.node em{font-style:normal;font-size:clamp(16px,1.5vw,22px);font-weight:900;letter-spacing:-.01em;color:#fff}
+.node b{font-size:clamp(13px,1.05vw,15px);color:#ff5b78}
+.node span{font-size:12px;color:#aaa}
+.n1{left:0;top:4%}.n2{left:0;top:32%}.n3{left:0;top:60%}.n4{right:0;top:0;transform:translateX(40px) scale(.9)}
+.s11t.on .node{opacity:1;transform:none}
+.s11t.on .node{animation:bob 5s ease-in-out infinite;animation-delay:calc(var(--d) + 1s)}
+.dash{position:absolute;right:0;top:50%;width:30%;padding:14px 16px;display:grid;gap:8px;opacity:0;transform:translateY(30px);transition:opacity .6s 2.6s,transform .8s 2.6s}
+.s11t.on .dash{opacity:1;transform:none}
+.dash small{font-size:12px;color:#bbb;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.dash .flagx{margin:0;font-style:normal;color:#bbb;border-color:#666;font-size:10px}
+.db2{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px;align-items:center;font-size:12px;color:#ddd}
+.db2 i{height:12px;border-radius:3px;background:#555;width:0;transition:width 1.2s 3s}
+.db2.r i{background:var(--red)}
+.s11t.on .db2 i{width:var(--w)}
+.pls{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 12px 3px rgba(228,0,43,.8);opacity:0}
+.s11t.on .pls{animation:pls 2.4s ease-in-out infinite}
+.p1{--x0:22%;--y0:16%;--x1:40%;--y1:34%;animation-delay:1.6s!important}
+.p2{--x0:22%;--y0:44%;--x1:40%;--y1:46%;animation-delay:2s!important}
+.p3{--x0:22%;--y0:72%;--x1:40%;--y1:58%;animation-delay:2.4s!important}
+.p4{--x0:78%;--y0:14%;--x1:62%;--y1:30%;animation-delay:2.8s!important}
+.p5{--x0:60%;--y0:60%;--x1:74%;--y1:72%;background:#fff;animation-delay:3.2s!important}
+@keyframes pls{0%{left:var(--x0);top:var(--y0);opacity:0}15%{opacity:1}85%{opacity:1}100%{left:var(--x1);top:var(--y1);opacity:0}}
+/* ===== S12 hundred dots ===== */
+.s12f .body{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,80px)}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(6px,1vh,12px);width:min(46vh,440px)}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--red);transition:background .5s,transform .6s,opacity .6s;transition-delay:calc(var(--k)*12ms + 1s)}
+.s12f.on .dots i.x{background:#d6d6d6;transform:translateY(8px) scale(.7)}
+.s12f.on .dots i:not(.x){animation:pop 1.6s 2.4s infinite}
+@keyframes pop{50%{transform:scale(1.25)}}
+.fnd{display:grid;gap:clamp(14px,2.6vh,28px)}
+.fnd .num{font-size:clamp(56px,min(7vw,13vh),124px)}
+.fnd p{margin:4px 0 0;font-size:clamp(14px,1.25vw,18px);color:var(--mut)}
+.fnd p b{color:var(--ink);font-size:1.2em}
+.aha{font-size:clamp(20px,2vw,30px)!important;font-weight:800;color:var(--ink)!important;border-top:3px solid var(--ink);padding-top:12px;margin:0!important}
+.aha b{color:var(--red)!important;font-size:1em!important}
+/* ===== S13 one fix flow ===== */
+.s13x .body{grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);align-items:stretch}
+.fsteps{list-style:none;margin:0;padding:0;display:grid;gap:10px;align-content:center}
+.fsteps li{border-radius:16px;padding:14px 18px;background:var(--soft);opacity:.45;transition:.4s;display:grid;gap:2px}
+.fsteps li small{font-size:12px;font-weight:800;color:var(--red)}
+.fsteps li b{font-size:clamp(18px,1.7vw,25px);letter-spacing:-.02em}
+.fsteps li b em{font-style:normal;color:#aaa;text-decoration:line-through;text-decoration-color:var(--red)}
+.fsteps li span{font-size:13px;color:var(--mut)}
+.fsteps li.cur{opacity:1;background:var(--ink);color:#fff;transform:translateX(10px)}
+.fsteps li.cur span{color:#bbb}
+.fstage{position:relative;background:var(--soft);border-radius:24px;overflow:hidden;min-height:0}
+.ph{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:16px;opacity:0;transform:scale(.94);transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1);padding:24px}
+.s13x[data-p="1"] .ph1,.s13x[data-p="2"] .ph2,.s13x[data-p="3"] .ph3{opacity:1;transform:none}
+.fcnt{font-size:clamp(48px,6vw,96px);display:flex;align-items:baseline;gap:.3em;position:relative}
+.fcnt .a{color:#bbb;transition:.5s 1.6s}
+.fcnt .b{transition:.5s 1.6s;opacity:.15}
+.fcnt small{font-size:.35em}
+.s13x[data-p="1"] .fcnt .a{text-decoration:line-through;text-decoration-color:var(--red)}
+.s13x[data-p="1"] .fcnt .b{opacity:1}
+.form5{background:#fff;border-radius:16px;padding:16px;display:grid;gap:8px;width:min(420px,90%);box-shadow:0 20px 50px -24px rgba(0,0,0,.35)}
+.form5 .f{height:40px;border:1.5px solid #d6d6d6;border-radius:8px;display:flex;align-items:center;padding:0 12px;font-size:14px;color:#888;overflow:hidden;transition:height .6s 1.2s,opacity .6s 1.2s,border-width .6s 1.2s,margin .6s 1.2s,background .3s .4s,color .3s .4s}
+.s13x[data-p="1"] .form5 .f.gone{background:#ffe3e8;color:var(--red);height:0;opacity:0;border-width:0;margin-top:-8px}
+.form5 .go{height:44px;border-radius:8px;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center}
+.pcw{width:min(560px,92%);background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 20px 50px -24px rgba(0,0,0,.35)}
+.pcw .chrome{height:24px;background:#ececec;display:flex;gap:6px;align-items:center;padding:0 10px}
+.pcw .chrome i{width:8px;height:8px;border-radius:50%;background:#c9c9c9}
+.pcb{position:relative;height:clamp(220px,34vh,320px);background:linear-gradient(#f7f3ee,#fff)}
+.pbtn{position:absolute;right:18px;top:16px;background:var(--red);color:#fff;font-weight:800;font-size:14px;border-radius:999px;padding:8px 16px}
+.mcur{position:absolute;width:18px;height:18px;border-left:3px solid var(--ink);border-top:3px solid var(--ink);transform:rotate(-20deg);left:40%;top:80%;transition:left 1s .3s,top 1s .3s}
+.s13x[data-p="2"] .mcur{left:calc(100% - 60px);top:36px}
+.nope{position:absolute;left:18px;top:18px;font-size:12px;font-weight:700;color:var(--mut);transition:opacity .4s 1.4s}
+.s13x[data-p="2"] .nope{opacity:0}
+.pop2{position:absolute;left:50%;top:55%;width:60%;transform:translate(-50%,-40%) scale(.8);opacity:0;background:#fff;border-radius:14px;box-shadow:0 20px 40px -10px rgba(0,0,0,.35);padding:14px;display:grid;gap:8px;transition:.5s 1.5s}
+.s13x[data-p="2"] .pop2{opacity:1;transform:translate(-50%,-50%)}
+.pop2 b{font-size:14px}
+.pop2 i{font-style:normal;height:30px;border:1.5px solid #ddd;border-radius:6px;font-size:12px;color:#999;display:flex;align-items:center;padding:0 10px}
+.pop2 em{font-style:normal;height:32px;border-radius:6px;background:var(--ink);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+.tgt{display:flex;gap:clamp(30px,5vw,80px);align-items:flex-end;height:clamp(240px,40vh,360px)}
+.tgt div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%}
+.tgt .tb{width:clamp(70px,8vw,120px);height:0;background:#bdbdbd;border-radius:10px 10px 0 0;transition:height 1.2s .3s cubic-bezier(.2,.8,.2,1)}
+.tgt .tb.r{background:var(--red);transition-delay:.9s}
+.s13x[data-p="3"] .tgt .tb{height:var(--h)}
+.tgt b{font-size:clamp(32px,3.6vw,56px);font-weight:900;letter-spacing:-.03em}
+.tgt small{font-size:13px;color:var(--mut);font-weight:700}
+/* ===== S14 campaign rows ===== */
+.s14c .body{grid-template-rows:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vh,18px)}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1.5fr) 40px minmax(0,1fr);align-items:center;gap:8px}
+.worry{position:relative;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:12px 16px;font-weight:800;font-size:clamp(15px,1.4vw,20px);line-height:1.35}
+.worry::after{content:"";position:absolute;left:24px;bottom:-9px;width:14px;height:14px;background:#fff;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg)}
+.ca{height:3px;background:var(--red);position:relative;width:0;transition:width .6s}
+.ca::after{content:"";position:absolute;right:-2px;top:-5px;border:6.5px solid transparent;border-left:9px solid var(--red);border-right:0}
+.s14c.on .ca{width:100%}
+.s14c.on .crow:nth-child(1) .ca{transition-delay:.7s}.s14c.on .crow:nth-child(2) .ca{transition-delay:1s}.s14c.on .crow:nth-child(3) .ca{transition-delay:1.3s}
+.fix{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:var(--soft);border-radius:18px;padding:10px 14px 10px 10px;height:100%}
+.fix b{display:block;font-size:clamp(16px,1.5vw,22px);letter-spacing:-.02em}
+.fix span{font-size:clamp(12px,1.05vw,15px);color:var(--mut)}
+.thumbs{position:relative;display:flex;gap:6px;height:clamp(64px,13vh,120px)}
+.thumbs img{height:100%;width:auto;border-radius:10px;object-fit:cover}
+.thumbs.one img{aspect-ratio:16/10}
+.thumbs.icon{aspect-ratio:1;border-radius:14px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:900;font-size:clamp(16px,1.5vw,22px)}
+.thumbs .play{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:var(--red)}
+.thumbs .play::after{content:"";position:absolute;left:13px;top:10px;border:7px solid transparent;border-left:10px solid #fff;border-right:0}
+.s14c.on .thumbs .play{animation:pulse 1.6s infinite}
+.res{border-left:4px solid var(--red);padding:4px 0 4px 14px}
+.res b{display:block;font-size:clamp(17px,1.6vw,24px);color:var(--red);letter-spacing:-.02em}
+.res span{font-size:clamp(12px,1.05vw,15px);color:var(--mut)}
+/* ===== S15 wipe ===== */
+.hero{grid-template-columns:auto minmax(0,1fr);align-items:center;align-content:center}
+.wipe{position:relative;height:min(52vh,460px);aspect-ratio:600/1067;border-radius:26px;overflow:hidden;border:8px solid #2a2a2a;background:#000}
+.wipe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;max-width:none}
+.wipe .nw{position:absolute;inset:0;clip-path:inset(0 0 0 100%)}
+.wipe .nw img{object-fit:cover}
+.wipe .hd{position:absolute;top:0;bottom:0;left:100%;width:3px;background:var(--red);box-shadow:0 0 14px var(--red)}
+.wipe .lb{position:absolute;top:10px;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;z-index:2}
+.wipe .lb.l{left:10px;background:#555;color:#fff}.wipe .lb.r{right:10px;background:var(--red);color:#fff}
+.s13.on .wipe .nw{animation:wipe 5s 1s ease-in-out infinite}
+.s13.on .wipe .hd{animation:wipeh 5s 1s ease-in-out infinite}
+@keyframes wipe{0%,10%{clip-path:inset(0 0 0 100%)}45%,70%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 100%)}}
+@keyframes wipeh{0%,10%{left:100%}45%,70%{left:0}100%{left:100%}}
+.hcap{display:grid;gap:12px}
+.hcap .pair{font-size:clamp(48px,min(5.2vw,12vh),100px)}
+.s .bigq,.s .sr{position:absolute!important}
+.hcap .gain{font-size:clamp(16px,1.4vw,21px)}
 /* narrow screens: stack, let a slide scroll inside */
 @media (max-width:760px){
   .s{overflow-y:auto;padding:56px 18px 92px;grid-template-rows:auto auto}
@@ -308,6 +540,15 @@ h2{font-size:clamp(28px,min(3.6vw,6vh),58px)}
   .chips,.facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .s2 .phone,.s9 .phone{height:440px}
   .s13 .body{grid-template-rows:auto}
+  .s8 .body,.s9 .body,.s12f .body,.s13x .body{grid-template-columns:minmax(0,1fr)}
+  .s8 .call{right:0}
+  .fp{min-height:300px}.dstat{min-height:150px}
+  .hyps{grid-template-columns:minmax(0,1fr)}
+  .tech{min-height:620px}.twin{left:8%;width:84%;top:30%}.node{width:46%}.n1{top:0}.n2{left:auto;right:0;top:0}.n3{top:62%}.n4{top:62%;right:0}.dash{display:none}
+  .fstage{min-height:420px}
+  .s14c .body{grid-template-rows:auto}
+  .crow{grid-template-columns:minmax(0,1fr);gap:8px}.ca{display:none}
+  .hero{grid-template-columns:minmax(0,1fr);justify-items:center}
   .ring{left:50%}
   .src{position:static;margin-top:8px}
   .bgw{font-size:60vw}
@@ -499,135 +740,167 @@ h2{font-size:clamp(28px,min(3.6vw,6vh),58px)}
 </section>
 
 <!-- 8 -->
-<section class="s s8" aria-label="8. 다른 브랜드와 차이">
-  <div class="tag">새 페이지 · 차별점</div>
+<section class="s s8" data-run="tour" aria-label="8. 새 페이지 강점">
+  <div class="tag">새 페이지 · 강점</div>
+  <div class="bgw" aria-hidden="true" data-dp="-8">+</div>
   <div><h2 class="rv">남들이 최고 매출을 말할 때,<br>우리는 안 망하는 숫자를 꺼냈습니다</h2></div>
   <div class="body">
-    <div class="card rv" style="--d:.1s">
-      <h3>폐점률 · 8년 평균</h3>
-      <div class="num red">6.1<small>%</small></div>
-      <div class="hb me"><span>하나돈까스</span><span data-w="40" style="--d:.4s"></span><b>6.1%</b></div>
-      <div class="hb"><span>업계 평균</span><span data-w="100" style="--d:.5s"></span><b>15.2%</b></div>
+    <div class="fp rv" style="--d:.2s" id="tourFp" aria-live="polite"></div>
+    <div class="stage3d rv" style="--d:.1s">
+      <div class="phone tourph"><div class="screen"><img id="tourImg" src="assets/new_tour.webp" alt="새 가맹 모집 페이지를 휴대폰으로 내려 보는 화면"></div></div>
+      <span class="call glass" id="tourCall" data-dp="14"></span>
     </div>
-    <div class="card rv" style="--d:.25s">
-      <h3>가맹점 1곳 연평균 매출</h3>
-      <div class="num">4.40<small>억 원</small></div>
-      <p class="note" style="font-size:15px;color:var(--ink);margin:0">보통 돈까스 브랜드의 <b>1.5배</b><br>본점 최고 매출이 아니라 <b>전 가맹점 공시 평균</b></p>
-    </div>
-    <div class="card rv" style="--d:.4s">
-      <h3>창업 비용, 숨기지 않고 비교</h3>
-      <div class="hb"><span>코바코</span><span data-w="100" style="--d:.5s"></span><b>1억 6,691만</b></div>
-      <div class="hb"><span>백소정</span><span data-w="76" style="--d:.6s"></span><b>1억 2,626만</b></div>
-      <div class="hb"><span>101번지남산돈까스</span><span data-w="74" style="--d:.7s"></span><b>1억 2,278만</b></div>
-      <div class="hb"><span>미소야</span><span data-w="58" style="--d:.8s"></span><b>9,734만</b></div>
-      <div class="hb me"><span>하나돈까스</span><span data-w="56" style="--d:.9s"></span><b>9,400만</b></div>
-      <p class="note">하나돈까스 66㎡(20평)·VAT 별도 기준. 브랜드마다 매장 크기와 조건이 달라 참고용 비교입니다.</p>
-    </div>
+    <ol class="tl rv" style="--d:.3s" id="tourList"></ol>
   </div>
-  <div class="src">자료 · 공정거래위원회 가맹정보 2017~2026년 공시 · 새 페이지 비용 비교 구역(유명 돈까스 브랜드 창업비)</div>
+  <div class="src">자료 · 새 페이지 휴대폰 화면(vpansfl.github.io/hanadon-franchise) · 공정거래위원회 가맹정보 2017~2026년 공시 · 비용은 66㎡(20평)·VAT 별도, 브랜드마다 조건이 달라 참고용</div>
 </section>
 
 <!-- 9 -->
-<section class="s s9" aria-label="9. 편리함">
+<section class="s s9" data-run="demo" aria-label="9. 편리함 시연">
   <div class="tag">새 페이지 · 편리함</div>
-  <div><h2 class="rv">거기서 멈추지 않았습니다. 편리함까지 더했습니다</h2></div>
+  <div><h2 class="rv">거기서 멈추지 않았습니다. 한 손으로 끝나게 만들었습니다</h2></div>
   <div class="body">
-    <div class="gain">
-      <div class="rv" style="--d:.3s"><div class="num"><em>26</em> → <span class="red">1</span><small style="font-size:.35em"> 화면</small></div><p>휴대폰 첫 화면에서 바로 상담 신청</p></div>
-      <div class="rv" style="--d:.5s"><div class="num"><em>1</em> → <span class="red">5</span><small style="font-size:.35em"> 가지</small></div><p>결심한 만큼 고르는 연락 방법</p><div class="ways"><span>전화</span><span>상담 신청</span><span>견학</span><span>비교 자료</span><span>챗봇</span></div></div>
-    </div>
+    <ol class="dsteps rv" style="--d:.2s">
+      <li data-k="1"><b>읽을 땐 메뉴가 숨습니다</b><span>위아래 고정 메뉴가 가리던 화면 30% → 0</span></li>
+      <li data-k="2"><b>엄지가 닿는 곳에 상담 막대</b><span>필요할 때만 아래에서 올라옵니다</span></li>
+      <li data-k="3"><b>연락 방법 1 → 5가지</b><span>결심한 만큼 고릅니다: 전화 · 상담 · 견학 · 자료 · 챗봇</span></li>
+      <li data-k="4"><b>신청서는 3칸이면 끝</b><span>이름 · 연락처 · 희망 지역</span></li>
+    </ol>
     <div class="stage3d rv" style="--d:.1s">
-      <div class="phone"><div class="screen"><img src="assets/new_m.webp" alt="새 페이지 휴대폰 화면과 아래 상담 막대" style="width:100%;height:100%;object-fit:cover;object-position:top"><div class="thumbzone"></div><div class="tap"></div></div></div>
+      <div class="phone dph"><div class="screen">
+        <img class="bgshot" src="assets/new_m.webp" alt="새 가맹 모집 페이지 휴대폰 첫 화면">
+        <div class="oldbar top"><span>고정 메뉴</span></div><div class="oldbar bot"><span>고정 메뉴</span></div>
+        <div class="zone"></div>
+        <div class="cta"><b>가맹 상담 신청</b><span>전화</span></div>
+        <div class="sheet ways5"><h5>어떻게 연락할까요?</h5><div>지금 전화 · 1670-1999</div><div class="pick">무료 상담 신청</div><div>공장 · 매장 견학</div><div>비교 자료 받기</div><div>챗봇에게 묻기</div></div>
+        <div class="sheet form3"><h5>무료 상담 신청</h5><div class="in" data-v="김하나">이름</div><div class="in" data-v="010-1234-5678">연락처</div><div class="in" data-v="부산 해운대구">희망 지역</div><div class="sub">상담 신청하기</div><div class="ok">✓ 신청 완료</div></div>
+        <div class="finger"></div>
+      </div></div>
     </div>
-    <div class="gain">
-      <div class="rv" style="--d:.7s"><div class="num" style="font-size:clamp(30px,3vw,48px)">한 손으로</div><p>엄지가 닿는 아래쪽에 상담 막대.<br>읽을 땐 숨고, 찾을 땐 나타납니다.</p></div>
-      <div class="rv" style="--d:.9s"><div class="num" style="font-size:clamp(30px,3vw,48px)"><em>30%</em> → 0</div><p>위아래 고정 메뉴가 가리던 화면을 돌려줌</p></div>
+    <div class="dstat rv" style="--d:.3s">
+      <div data-k="1"><span class="num"><em>30%</em>→0</span><small>가려지던 화면</small></div>
+      <div data-k="2"><span class="num">엄지 1번</span><small>첫 화면에서 바로 상담</small></div>
+      <div data-k="3"><span class="num"><em>1</em>→5<i>가지</i></span><small>연락 방법</small></div>
+      <div data-k="4"><span class="num"><em>4</em>→3<i>칸</i></span><small>신청서 칸 수</small></div>
     </div>
   </div>
-  <div class="src">새 페이지 휴대폰 화면(390px) · 원래 페이지 고정 메뉴 = 화면의 30%</div>
+  <div class="src">새 페이지 휴대폰 화면(390px)을 바탕으로 동작을 재현한 장면 · 원래 페이지 고정 메뉴 = 화면의 30% · 신청서 4칸 = 원래 홈페이지</div>
 </section>
 
 <!-- 10 -->
-<section class="s s10" aria-label="10. 가설과 측정">
+<section class="s s10" data-run="ask" aria-label="10. 바꾼다고 다 신청할까">
+  <div class="bigq" aria-hidden="true"><span>바꾼다고,</span><span>다 신청할까요?</span></div>
   <div class="tag">확인 장치</div>
-  <div><h2 class="rv">바꾼다고 다 신청할까요?<br>그래서 확인 장치를 달았습니다</h2></div>
+  <div><h2 class="rv late">아닙니다. 바꿔도, 사람들이 <span class="red">어디서 멈추는지</span>는 보이지 않습니다</h2></div>
   <div class="body">
-    <div class="hyp rv" style="--d:.15s">
-      <div><p style="margin:0"><b>첫 화면에 공식 숫자를 두면</b><span>방문한 사람이 더 많이 연락할 것이다</span></p></div>
-      <div><p style="margin:0"><b>걱정 순서대로 배치하면</b><span>더 아래까지 읽고 내려갈 것이다</span></p></div>
-      <div><p style="margin:0"><b>연락 방법은 늘리고 신청은 짧게 하면</b><span>연락한 사람이 끝까지 신청할 것이다</span></p></div>
-      <p class="note" style="margin:0">버튼마다 "눌렸다" 기록(이벤트)을 붙여, 사람들이 어디서 멈추는지 봅니다.</p>
+    <div class="hyps">
+      <div class="hy rv late" style="--d:.2s"><small>가설 1</small><b>첫 화면에 공식 숫자를 두면</b><span>→ 더 많은 사람이 연락을 시작한다</span><div class="hv"><i style="--h:30%"></i><i style="--h:70%" class="r"></i></div></div>
+      <div class="hy rv late" style="--d:.35s"><small>가설 2</small><b>걱정 순서대로 배치하면</b><span>→ 더 아래까지 읽고 내려간다</span><div class="hv dn"><i></i><i></i><i></i><i class="r"></i></div></div>
+      <div class="hy rv late" style="--d:.5s"><small>가설 3</small><b>연락은 늘리고 신청은 짧게 하면</b><span>→ 연락한 사람이 끝까지 신청한다</span><div class="hv"><i style="--h:80%"></i><i style="--h:55%" class="r"></i></div></div>
     </div>
-    <div class="rv" style="--d:.35s">
-      <div class="fun">
-        <div class="st"><span style="background:none;width:auto">연락 시작</span><span data-w="100" style="--d:.5s"></span><b>1,222명</b></div>
-        <div class="st cut"><span style="background:none;width:auto">상담 신청</span><span data-w="12.6" style="--d:.8s"></span><b>154명 · 12.6%</b></div>
-      </div>
-      <div class="drop"><span class="num">87%</span><span style="font-size:clamp(16px,1.5vw,22px);font-weight:700">가 신청서 앞에서 멈췄습니다</span></div>
-      <p style="margin:8px 0 0;font-size:clamp(15px,1.3vw,19px)">신청한 사람의 <b class="red">44%</b>는 본사와 통화하지 못했습니다.</p>
-      <span class="flagx">가정 데이터로 점검한 결과 · 실제 성과 아님</span>
-    </div>
+    <p class="bridge rv late" style="--d:.8s">맞는지 확인하려면, <b>누가 · 어디서 들어와 · 어디서 멈췄는지</b> 기록이 필요했습니다 <span class="arr">→</span></p>
   </div>
-  <div class="src">자료 · 앰플리튜드 분석에 따른 전략 수정 보고(2026.12) · 60일 가정 데이터(2026.9.27~11.25) · 팀 Amplitude 이벤트 가이드</div>
+  <div class="src">가설 = 팀이 세운 예상. 다음 장의 도구로 기록해 맞는지 점검합니다.</div>
 </section>
 
 <!-- 11 -->
-<section class="s s11" aria-label="11. 멈춘 곳 고치기">
-  <div class="tag">확인 장치 · 바로 고침</div>
-  <div><h2 class="rv">멈춘 곳부터 바로 고쳤습니다</h2></div>
+<section class="s s11t dark" data-run="tech" aria-label="11. 데이터 도구">
+  <div class="tag">기술</div>
+  <div class="bgw" aria-hidden="true" data-dp="-10">DATA</div>
+  <div><h2 class="rv">그래서, 페이지 안에 <span class="red">데이터 도구</span>를 심었습니다</h2></div>
   <div class="body">
-    <div class="demo rv" style="--d:.1s">
-      <h3>신청서 <span class="num cnt3">5 → <span class="red">3</span></span> 칸</h3>
-      <div class="form">
-        <div class="f">이름</div><div class="f">연락처</div><div class="f">희망 지역</div>
-        <div class="f gone">상담 유형 선택 ▾</div><div class="f gone">창업 예산 선택 ▾</div>
-        <div class="go">상담 신청하기</div>
+    <div class="tech">
+      <svg class="wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M22 16 C 30 16, 30 30, 38 34"/><path d="M22 44 C 30 44, 31 44, 38 46"/><path d="M22 72 C 30 72, 30 60, 38 58"/><path d="M78 14 C 72 14, 70 26, 64 30"/>
+        <path class="out" d="M62 62 C 68 66, 70 70, 74 72"/>
+      </svg>
+      <div class="twin"><div class="chrome"><i></i><i></i><i></i></div><img src="assets/new_d.webp" alt="새 가맹 모집 페이지 PC 화면"><span class="tagb t1">상담 신청</span><span class="tagb t2">전화</span><span class="tagb t3">견학</span><span class="tagb t4">계산기</span></div>
+      <div class="node n1 glassd" style="--d:.3s"><em>Amplitude</em><b>누른 버튼 · 단계별 이탈</b><span>어느 단계에서 몇 명이 멈췄나</span></div>
+      <div class="node n2 glassd" style="--d:.5s"><em>GA4</em><b>어디서 들어왔나</b><span>유입 경로 · 검색어 · 기기</span></div>
+      <div class="node n3 glassd" style="--d:.7s"><em>이벤트 이름표</em><b>버튼마다 "눌렸다" 기록</b><span>상담 · 전화 · 견학 · 자료 · 챗봇</span></div>
+      <div class="node n4 glassd" style="--d:.9s"><em>계산기 값 기록</em><b>고른 예산이 신청서로</b><span>묻지 않아도 자동으로 남음</span></div>
+      <div class="dash glassd"><small>단계별로 남은 사람 <i class="flagx">가정 데이터</i></small>
+        <div class="db2"><span>페이지 방문</span><i style="--w:100%"></i></div>
+        <div class="db2"><span>연락 시작</span><i style="--w:62%"></i></div>
+        <div class="db2"><span>신청서 열기</span><i style="--w:30%"></i></div>
+        <div class="db2 r"><span>신청 완료</span><i style="--w:8%"></i></div>
       </div>
-      <p class="note" style="margin:0">고르던 두 칸은 누른 버튼과 수익 계산기 값으로 자동 기록</p>
-    </div>
-    <div class="demo rv" style="--d:.3s">
-      <h3>PC 전화 버튼 → 전화 요청 창</h3>
-      <div class="pc"><span class="btn">전화 상담</span><div class="pop"><b>전화 요청 남기기</b><i></i><i></i><em>남기면 본사가 전화</em></div></div>
-      <p class="note" style="margin:0">PC에서는 눌러도 전화가 안 걸리던 버튼 → 이름·연락처 2칸만 남기면 끝</p>
-      <div class="target">신청 전환 목표 <b>12.6% → 18%</b><span>(제안값)</span></div>
+      <i class="pls p1"></i><i class="pls p2"></i><i class="pls p3"></i><i class="pls p4"></i><i class="pls p5"></i>
     </div>
   </div>
-  <div class="src">자료 · 새 페이지 PC 화면(1440px) · 수정 직전 판(2026.12.1) → 지금 판(2026.12.3)</div>
+  <div class="src">자료 · 팀 Amplitude 이벤트 가이드 · GA4 설정 · 오른쪽 아래 막대는 흐름을 보여주기 위한 가정 그림</div>
 </section>
 
 <!-- 12 -->
-<section class="s s12" aria-label="12. 캠페인">
-  <div class="tag">불안 요소까지</div>
-  <div><h2 class="rv">그래도 남는 불안까지 막았습니다</h2></div>
+<section class="s s12f" data-run="dots" aria-label="12. 찾아낸 것">
+  <div class="tag">찾아낸 것</div>
+  <div><h2 class="rv">100명이 연락을 시작하면, <span class="red">13명</span>만 신청했습니다</h2></div>
   <div class="body">
-    <div class="camp rv" style="--d:.1s">
-      <div class="shot"><img src="assets/lab.webp" alt="창업교육 사이트 내일창업 LAB 첫 화면"></div>
-      <h3>브랜드를 정하기 전, 교육으로 먼저 만납니다</h3>
-      <p>아직 상담할 마음이 없는 예비 창업자도 자금 · 상권 · 손익을 직접 점검하러 옵니다.</p>
-      <div class="steps"><span>교육 신청</span><span>참석</span><span>현장 QR</span><span>상담 연결</span></div>
-    </div>
-    <div class="camp rv" style="--d:.3s">
-      <div class="vids">
-        <div class="vid"><img src="assets/video_v1.webp" alt="짧은 영상 표준어 버전"><span class="play" aria-hidden="true"></span></div>
-        <div class="vid"><img src="assets/video_v2.webp" alt="짧은 영상 부산 사투리 버전"><span class="play" aria-hidden="true"></span></div>
-      </div>
-      <h3>이름부터 알리는 짧은 영상</h3>
-      <p>"하나돈까스 창업" 검색은 한 달 10회 미만. 마스코트 하돈의 주문 랩, 10일에 1편.</p>
+    <div class="dots rv" style="--d:.1s" id="dots" aria-hidden="true"></div>
+    <div class="fnd">
+      <div class="rv" style="--d:.4s"><span class="num red big87"><span data-count="87">87</span>%</span><p><b>신청서 앞에서 멈췄습니다</b><br>연락 시작 1,222명 → 상담 신청 154명 (12.6%)</p></div>
+      <div class="rv" style="--d:.8s"><span class="num"><span data-count="44">44</span>%</span><p><b>신청해도 본사와 통화하지 못했습니다</b><br>PC의 '전화 상담' 버튼은 눌러도 전화가 걸리지 않았습니다</p></div>
+      <p class="rv aha" style="--d:1.2s">멈춘 곳이 보이니, <b>고칠 곳</b>이 보였습니다.</p>
+      <span class="flagx rv" style="--d:1.3s">가정 데이터로 점검한 결과 · 실제 성과 아님</span>
     </div>
   </div>
-  <div class="src">자료 · 하나돈까스 가맹 모집 · 교육 캠페인 발표 자료(내일창업 LAB = 운영 구상) · SNS 채널 방향성 제안(2026.11) · 네이버 검색광고 API</div>
+  <div class="src">자료 · 앰플리튜드 분석에 따른 전략 수정 보고(2026.12) · 60일 가정 데이터(2026.9.27~11.25) · 점 100개 = 연락을 시작한 사람 100명으로 환산</div>
 </section>
 
 <!-- 13 -->
-<section class="s s13" aria-label="13. 한눈에 보는 변화">
+<section class="s s13x" data-run="fix" aria-label="13. 멈춘 곳 고치기">
+  <div class="tag">바로 고침</div>
+  <div><h2 class="rv">멈춘 곳부터, 바로 고쳤습니다</h2></div>
+  <div class="body">
+    <ol class="fsteps rv" style="--d:.2s">
+      <li data-k="1"><small>멈춘 곳 ①</small><b>신청서 <em>5칸</em> → 3칸</b><span>고르던 두 칸은 누른 버튼과 계산기 값으로 자동 기록</span></li>
+      <li data-k="2"><small>멈춘 곳 ②</small><b>PC '전화 상담' → 전화 요청 창</b><span>이름 · 연락처 2칸만 남기면 본사가 전화</span></li>
+      <li data-k="3"><small>그래서 목표</small><b>신청 전환 12.6% → 18%</b><span>제안값 · 고친 뒤 같은 기록으로 다시 확인</span></li>
+    </ol>
+    <div class="fstage rv" style="--d:.1s">
+      <div class="ph ph1"><div class="fcnt num"><span class="a">5</span><span class="b red">3</span><small>칸</small></div>
+        <div class="form5"><div class="f">이름</div><div class="f">연락처</div><div class="f">희망 지역</div><div class="f gone">상담 유형 선택 ▾</div><div class="f gone">창업 예산 선택 ▾</div><div class="go">상담 신청하기</div></div></div>
+      <div class="ph ph2"><div class="pcw"><div class="chrome"><i></i><i></i><i></i></div><div class="pcb"><span class="pbtn">전화 상담</span><span class="mcur"></span><div class="pop2"><b>전화 요청 남기기</b><i>이름</i><i>연락처</i><em>남기면 본사가 전화</em></div><span class="nope">PC에선 눌러도 전화가 안 걸렸음</span></div></div></div>
+      <div class="ph ph3"><div class="tgt"><div><span class="tb" style="--h:42%"></span><b>12.6%</b><small>지금</small></div><div><span class="tb r" style="--h:60%"></span><b class="red">18%</b><small>목표(제안값)</small></div></div></div>
+    </div>
+  </div>
+  <div class="src">자료 · 새 페이지 PC 화면(1440px) · 수정 직전 판(2026.12.1) → 지금 판(2026.12.3) · 18% = 팀 제안 목표</div>
+</section>
+
+<!-- 14 -->
+<section class="s s14c" aria-label="14. 캠페인">
+  <div class="tag">캠페인</div>
+  <div><h2 class="rv">페이지로 못 푸는 걱정은, 캠페인으로 풀었습니다</h2></div>
+  <div class="body">
+    <div class="crow rv" style="--d:.2s">
+      <div class="worry">"하나돈까스?<br>처음 들어보는데…"</div><i class="ca"></i>
+      <div class="fix"><div class="thumbs"><img src="assets/video_v1.webp" alt="짧은 영상 표준어 버전"><img src="assets/video_v2.webp" alt="짧은 영상 부산 사투리 버전"><span class="play" aria-hidden="true"></span></div><div><b>짧은 영상</b><span>마스코트 하돈의 주문 랩 · 10일에 1편</span></div></div><i class="ca"></i>
+      <div class="res"><b>이름부터 알립니다</b><span>지금 "하나돈까스 창업" 검색은 한 달 10회 미만</span></div>
+    </div>
+    <div class="crow rv" style="--d:.5s">
+      <div class="worry">"상담하면 바로<br>계약하라고 할까 봐…"</div><i class="ca"></i>
+      <div class="fix"><div class="thumbs one"><img src="assets/lab.webp" alt="창업교육 사이트 내일창업 LAB"></div><div><b>무료 창업교육 '내일창업 LAB'</b><span>브랜드를 정하기 전, 자금 · 상권 · 손익부터 점검</span></div></div><i class="ca"></i>
+      <div class="res"><b>원할 때만 상담으로</b><span>교육장 현장 QR → 상담 연결 · 계약 의무 없음</span></div>
+    </div>
+    <div class="crow rv" style="--d:.8s">
+      <div class="worry">"정말 장사가 될지<br>직접 보고 싶은데…"</div><i class="ca"></i>
+      <div class="fix"><div class="thumbs icon">견학</div><div><b>공장 · 매장 견학 신청</b><span>새 페이지 연락 방법 5가지 중 하나</span></div></div><i class="ca"></i>
+      <div class="res"><b>보고 나서 결정</b><span>HACCP 공장 · 가까운 매장부터</span></div>
+    </div>
+  </div>
+  <div class="src">자료 · 교육 캠페인 발표 자료(내일창업 LAB = 운영 구상) · SNS 채널 방향성 제안(2026.11) · 네이버 검색광고 API · 새 페이지 견학 신청</div>
+</section>
+
+<!-- 15 -->
+<section class="s s13" data-run="wipe" aria-label="15. 한눈에 보는 변화">
   <div class="tag">정리</div>
   <div><h2 class="rv">원래 페이지와 비교하면, 이만큼 바뀌었습니다</h2></div>
   <div class="body">
     <div class="hero rv" style="--d:.1s">
-      <small>휴대폰에서 상담 신청까지</small>
-      <div class="pair"><span class="was num">26<i></i></span><em>→</em><span class="now num">1<small>화면</small></span></div>
-      <div class="stack" aria-hidden="true"></div>
-      <b class="gain">맨 끝에서 → 첫 화면으로</b>
+      <div class="wipe"><img src="assets/orig_m.webp" alt="원래 페이지 휴대폰 첫 화면"><div class="nw"><img src="assets/new_m.webp" alt="새 페이지 휴대폰 첫 화면"></div><i class="hd"></i><span class="lb l">원래</span><span class="lb r">새 페이지</span></div>
+      <div class="hcap"><small>휴대폰에서 상담 신청까지</small>
+        <div class="pair"><span class="was num">26<i></i></span><em>→</em><span class="now num">1<small>화면</small></span></div>
+        <b class="gain">맨 끝에서 → 첫 화면으로</b></div>
     </div>
     <div class="tiles">
       <div class="bt rv" style="--d:.3s"><small>첫 화면 공식 숫자</small><div class="pair"><span class="was num">0<i></i></span><em>→</em><span class="now num">5<small>개</small></span></div><b class="gain">폐점률 · 공시 평균 매출</b></div>
@@ -635,13 +908,13 @@ h2{font-size:clamp(28px,min(3.6vw,6vh),58px)}
       <div class="bt rv" style="--d:.6s"><small>신청서 칸</small><div class="pair"><span class="was num">4<i></i></span><em>→</em><span class="now num">3<small>칸</small></span></div><b class="gain">이름 · 연락처 · 지역만</b></div>
       <div class="bt rv" style="--d:.75s"><small>설명 글 달린 그림</small><div class="pair"><span class="was num">0<i></i></span><em>→</em><span class="now num txt">전부</span></div><b class="gain">검색 · 확대 · 읽어주기 가능</b></div>
     </div>
-    <p class="next rv" style="--d:1s"><b>첫 화면이 하는 말</b> "27년 전통 · 본점 최고 매출" → <b class="red">"2026년, 딱 10곳만" + 폐점률 · 공시 평균 매출</b><br><b>남은 일</b> 신청 접수처 연결, 로열티 금액 공개, 신청 뒤 1시간 안에 전화 (본사 결정)</p>
+    <p class="next rv" style="--d:1s"><b>남은 일</b> 신청 접수처 연결, 로열티 금액 공개, 신청 뒤 1시간 안에 전화 (본사 결정)</p>
   </div>
   <div class="src">자료 · 원래 페이지 vs 새 페이지 비교(2026.11.24 캡처 기준) · 신청서 4칸 = 원래 홈페이지</div>
 </section>
 
-<!-- 14 -->
-<section class="s s14 dark" aria-label="14. 시연 QR">
+<!-- 16 -->
+<section class="s s14 dark" aria-label="16. 시연 QR">
   <div class="bgw" aria-hidden="true" data-dp="-12">TRY</div>
   <div class="tag">시연</div>
   <div><h1 class="rv">지금 휴대폰으로<br>직접 눌러보세요</h1></div>
@@ -767,6 +1040,59 @@ h2{font-size:clamp(28px,min(3.6vw,6vh),58px)}
     const f = (t) => { const p = Math.min(1, (t - t0) / T); el.textContent = Math.round(to * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(f); };
     requestAnimationFrame(f);
   });
+  // ---- timed scenes: each runs while its slide is on screen ----
+  const later = (ms, f) => timers.push(setTimeout(f, reduce ? 0 : ms));
+  const TOUR = [
+    { y: 0, l: "첫 화면", k: "오픈 지원, 첫 화면에서 바로", n: "1,100<small>만 원</small>", b: "로열티 0원 · 첫 물품비 + 마케팅비 지원", c: "① 공식 숫자부터" },
+    { y: 2290, l: "폐점률", k: "폐점률 · 8년 평균", n: "6.1<small>%</small>", b: "업계 평균 15.2%의 절반도 안 됩니다", bars: [["하나돈까스", 40, "6.1%", 1], ["업계 평균", 100, "15.2%"]], c: "② 안 망하는 숫자" },
+    { y: 3348, l: "평균 매출", k: "가맹점 1곳 연평균 매출", n: "4.40<small>억 원</small>", b: "보통 돈까스 브랜드의 1.5배", p: "본점 최고 매출이 아니라 전 가맹점 공시 평균", c: "③ 공시 평균으로" },
+    { y: 5022, l: "한 달 이익", k: "20평 매장 · 한 달 평균 영업이익", n: "1,180<small>만 원</small>", b: "월매출 3,600만 원 기준, 항목별 표로 공개", p: "매출의 33% · 세금 내기 전", c: "④ 남는 돈까지" },
+    { y: 6054, l: "창업특전", k: "2026 창업특전 · 선착순 10곳", n: "0<small>원</small>", b: "오픈할 때 드는 1,100만 원을 본사가 지원", c: "⑤ 지금 시작할 이유" },
+    { y: 7337, l: "창업 비용", k: "창업 비용 · 66㎡(20평)", n: "9,400<small>만 원</small>", b: "항목 전부 글자로, 유명 브랜드와 나란히", bars: [["코바코", 100, "1억 6,691만"], ["백소정", 76, "1억 2,626만"], ["미소야", 58, "9,734만"], ["하나돈까스", 56, "9,400만", 1]], c: "⑥ 숨기지 않는 비용" },
+    { y: 9199, l: "예산 계산기", k: "내 예산으로 가능할까?", n: "계산기", b: "예산을 넣으면 바로 계산", p: "고른 값은 상담 신청서에 자동으로 기록", c: "⑦ 내 돈으로 계산" }
+  ];
+  const fp = document.getElementById("tourFp"), tl = document.getElementById("tourList"), timg = document.getElementById("tourImg"), tcall = document.getElementById("tourCall");
+  fp.innerHTML = TOUR.map(t => '<div class="fx"><small>' + t.k + '</small><div class="num">' + t.n + '</div><b>' + t.b + '</b>' + (t.p ? '<p>' + t.p + '</p>' : '') +
+    (t.bars ? t.bars.map(r => '<div class="hb' + (r[3] ? ' me' : '') + '"><span>' + r[0] + '</span><span style="--w:' + r[1] + '%"></span><b>' + r[2] + '</b></div>').join("") : "") + '</div>').join("");
+  tl.innerHTML = TOUR.map(t => "<li>" + t.l + "</li>").join("");
+  const fxs = [...fp.children], lis = [...tl.children], TT = 3400;
+  const tourStep = (i) => {
+    const sc = timg.parentElement, k = sc.clientWidth / 480;
+    const maxY = timg.offsetHeight - sc.clientHeight;
+    timg.style.transform = "translateY(" + (-Math.min(TOUR[i].y * k, maxY)) + "px)";
+    fxs.forEach((f, j) => f.classList.toggle("cur", j === i));
+    lis.forEach((l, j) => { l.classList.toggle("cur", j === i); l.classList.toggle("done", j < i); l.style.setProperty("--T", TT + "ms"); });
+    tcall.classList.remove("pop"); tcall.textContent = TOUR[i].c; later(700, () => tcall.classList.add("pop"));
+    later(TT, () => tourStep((i + 1) % TOUR.length));
+  };
+  // convenience demo
+  const s9 = document.querySelector(".s9"), fing = s9.querySelector(".finger"), f3 = s9.querySelector(".form3"), ins = [...f3.querySelectorAll(".in")];
+  const phase = (sec, p) => { sec.dataset.p = p; sec.querySelectorAll("[data-k]").forEach(e => e.classList.toggle("cur", +e.dataset.k === p)); };
+  const tapAt = (l, t) => { fing.style.left = l; fing.style.top = t; later(650, () => { fing.classList.remove("tap"); void fing.offsetWidth; fing.classList.add("tap"); }); };
+  const demo = () => {
+    f3.classList.remove("done"); ins.forEach(e => { e.classList.remove("typed"); e.textContent = e.dataset.v ? e.textContent : e.textContent; });
+    ins.forEach((e, j) => e.textContent = ["이름", "연락처", "희망 지역"][j]);
+    fing.style.top = "110%"; phase(s9, 1);
+    later(2600, () => { phase(s9, 2); later(900, () => tapAt("70%", "88%")); });
+    later(5200, () => { phase(s9, 3); later(1200, () => tapAt("45%", "64%")); });
+    later(8000, () => {
+      phase(s9, 4); fing.style.top = "110%";
+      ins.forEach((e, j) => later(700 + j * 650, () => { e.textContent = e.dataset.v; e.classList.add("typed"); }));
+      later(2900, () => tapAt("50%", "86%"));
+      later(3500, () => f3.classList.add("done"));
+    });
+    later(13200, demo);
+  };
+  // big question → answer
+  const s10 = document.querySelector(".s10");
+  const ask = () => { s10.classList.remove("qd"); later(2200, () => s10.classList.add("qd")); };
+  // hundred dots
+  const dots = document.getElementById("dots");
+  dots.innerHTML = Array.from({ length: 100 }, (_, k) => '<i style="--k:' + k + '"' + (k >= 13 ? ' class="x"' : "") + "></i>").join("");
+  // one fix flow
+  const s13x = document.querySelector(".s13x");
+  const fix = () => { phase(s13x, 1); later(4200, () => phase(s13x, 2)); later(8600, () => phase(s13x, 3)); later(12400, fix); };
+  const runs = { tour: () => tourStep(0), demo, ask, fix };
   const enter = { 0: s1, 1: s2 };
 
   const io = new IntersectionObserver((ents) => {
@@ -774,7 +1100,7 @@ h2{font-size:clamp(28px,min(3.6vw,6vh),58px)}
       const s = en.target, i = slides.indexOf(s);
       if (en.isIntersecting && en.intersectionRatio > .6) {
         cur = i; cnt.textContent = (i + 1) + " / " + slides.length; bar.style.width = ((i + 1) / slides.length * 100) + "%";
-        s.classList.add("on"); clearT(); setW(s, true); counters(s); if (enter[i]) enter[i]();
+        s.classList.add("on"); clearT(); setW(s, true); counters(s); if (enter[i]) enter[i](); if (s.dataset.run && runs[s.dataset.run]) runs[s.dataset.run]();
       } else if (!en.isIntersecting) {
         s.classList.remove("on"); setW(s, false);
         if (i === 1) cancelAnimationFrame(raf);
