@@ -334,7 +334,7 @@ h2.split .w>span{display:inline-block;transform:translateY(110%)}
  .w8-fig .btn{fill:var(--red);opacity:0}.w8-fig .ph text{font:700 17px Pretendard;fill:#fff;opacity:0}
  .on .w8-fig .btn,.on .w8-fig .ph text{animation:w8f .4s ease forwards 2.6s}
  .on .w8-fig .ph .btn{animation:w8f .4s ease forwards 2.6s,w8gl 1.4s ease-in-out 3s infinite}
- @keyframes w8gl{0%,100%{filter:none}50%{filter:drop-shadow(0 0 10px rgba(200,30,30,.7))}}
+ @keyframes w8gl{0%,100%{opacity:1}50%{opacity:.6}}
  .w8-fig .th{fill:rgba(23,19,15,.12);stroke:var(--ink);stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center}
  .on .w8-fig .th{animation:w8th 3.2s cubic-bezier(.45,0,.2,1) forwards 3.1s}
  @keyframes w8th{0%{opacity:0;transform:translate(90px,140px)}25%{opacity:1;transform:translate(10px,20px)}35%{transform:translate(4px,6px)}45%{transform:translate(10px,14px)}55%{transform:translate(3px,5px)}70%{opacity:1;transform:translate(8px,10px)}100%{opacity:0;transform:translate(110px,160px)}}
@@ -366,7 +366,7 @@ h2.split .w>span{display:inline-block;transform:translateY(110%)}
  .tn{cursor:pointer;perspective:1100px}
  .tn-sky{position:absolute;inset:-40px 0 0 0;transform-style:preserve-3d;pointer-events:none}
  .tn-c{position:absolute;left:50%;top:45%;width:300px;margin:-40px 0 0 -150px;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:12px 16px;font-size:20px;font-weight:700;
-   box-shadow:0 14px 30px rgba(40,20,5,.12);opacity:0;will-change:transform,opacity}
+   opacity:0;will-change:transform,opacity;backface-visibility:hidden}
  .tn-c small{display:block;font-size:12px;font-weight:600;color:var(--mid);margin-bottom:4px}.tn-c.hot{border-color:var(--red);color:var(--red)}
  .tn-cnt{position:absolute;left:0;top:-8px;font-size:22px;color:var(--sub);transition:opacity .5s}.tn-cnt b{color:var(--ink);font-variant-numeric:tabular-nums}.tn-cnt .n{color:var(--red)}
  .tn-rank{position:absolute;left:0;top:50px;width:860px}
@@ -378,7 +378,7 @@ h2.split .w>span{display:inline-block;transform:translateY(110%)}
  .tn-r .tn-bar{width:300px;height:10px;overflow:visible}.tn-r .tn-bar line{stroke:#C9BFB4;stroke-width:10;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s calc(.4s + var(--i)*.14s) var(--ease)}
  .tn-r .v{font-size:24px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums;color:var(--sub)}
  .tn-r.top{background:var(--red);transform:translateZ(-700px) translateY(40px) scale(1);}.tn-r.top b{background:#fff;color:var(--red)}.tn-r.top .tx,.tn-r.top .v{color:#fff}.tn-r.top .tx{font-size:30px}
- .tn-r.top .bar line{stroke:#fff}
+ .tn-r.top .tn-bar line{stroke:#fff}
  .tn.p2 .tn-rh{opacity:1}.tn.p2 .tn-r{opacity:1;transform:none}.tn.p2 .tn-r.top{transform:scale(1.03)}.tn.p2 .tn-r .tn-bar line{stroke-dashoffset:0}
  .tn.p2 .tn-cnt{opacity:.9}
  .tn-pp{position:absolute;left:940px;right:0;top:50px}
@@ -430,9 +430,9 @@ h2.split .w>span{display:inline-block;transform:translateY(110%)}
  .sp-s .sv i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:13px;margin-right:8px;vertical-align:2px}
  .sp.old .sp-s .sv{color:#8A3B2E}.sp.old .sp-s .sv i{background:#17130F;color:#fff}
  .sp.new .sp-s .sv{color:var(--red)}.sp.new .sp-s .sv i{background:var(--red);color:#fff}
- .sp-s.cur{opacity:1;background:#fff;box-shadow:0 10px 26px rgba(60,35,15,.07);transform:translateX(10px)}
- .sp-s.cur b{background:var(--ink);color:#fff}.sp.new .sp-s.cur b{background:var(--red);border-color:var(--red)}
- .sp-s.done{opacity:.9}.sp-s.cur .sv,.sp-s.done .sv{max-height:40px;opacity:1}
+ .sp-s.nowx{opacity:1;background:#fff;box-shadow:0 10px 26px rgba(60,35,15,.07);transform:translateX(10px)}
+ .sp-s.nowx b{background:var(--ink);color:#fff}.sp.new .sp-s.nowx b{background:var(--red);border-color:var(--red)}
+ .sp-s.pst{opacity:.9}.sp-s.nowx .sv,.sp-s.pst .sv{max-height:40px;opacity:1}
  .sp-ph{position:absolute;left:590px;top:0;width:340px;height:600px}
  .sp-fr{position:absolute;inset:0;overflow:visible;z-index:3;pointer-events:none}
  .sp-fr rect{fill:none;stroke:var(--ink);stroke-width:5;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s var(--ease)}
@@ -480,8 +480,8 @@ h2.split .w>span{display:inline-block;transform:translateY(110%)}
  .sp-end.o path{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s .3s}.sp-end.o path+path{transition-delay:.6s}
  .sp-end.n{background:var(--red);color:#fff}
  .sp-end .ring{position:relative;width:150px;height:150px;display:grid;place-items:center}
- .sp-end .ring span{font-size:74px;line-height:1}.sp.fin .sp-end .ring span{animation:spwig .5s ease-in-out infinite}
- .sp-end .ring i{position:absolute;inset:0;border:3px solid #fff;border-radius:50%;opacity:0}.sp.fin .sp-end .ring i{animation:spwave 1.8s ease-out infinite}
+ .sp-end .ring span{font-size:74px;line-height:1}.on .sp.fin .sp-end .ring span{animation:spwig .5s ease-in-out infinite}
+ .sp-end .ring i{position:absolute;inset:0;border:3px solid #fff;border-radius:50%;opacity:0}.on .sp.fin .sp-end .ring i{animation:spwave 1.8s ease-out infinite}
  .sp-end .ring i:nth-child(2){animation-delay:.6s!important}.sp-end .ring i:nth-child(3){animation-delay:1.2s!important}
  @keyframes spwave{0%{opacity:.9;transform:scale(.5)}100%{opacity:0;transform:scale(1.7)}}
  @keyframes spwig{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
@@ -495,7 +495,7 @@ h2.split .w>span{display:inline-block;transform:translateY(110%)}
  .sp-face .mo{fill:none;stroke:var(--ink);stroke-width:3.4;stroke-linecap:round;transition:d .5s}
  .sp-bub{position:absolute;left:156px;top:14px;max-width:340px;background:var(--ink);color:#fff;font-size:24px;font-weight:700;border-radius:20px;padding:16px 22px;line-height:1.3;opacity:0;transform:scale(.6);transform-origin:left center;transition:opacity .3s,transform .45s cubic-bezier(.3,1.6,.5,1)}
  .sp-bub::before{content:'';position:absolute;left:-9px;top:26px;width:18px;height:18px;background:inherit;transform:rotate(45deg)}
- .sp-bub.in{opacity:1;transform:none}.sp-bub.low{background:var(--red)}
+ .sp-bub.shw{opacity:1;transform:none}.sp-bub.low{background:var(--red)}
  .sp-gl{margin-top:30px;font-size:18px;font-weight:700;color:var(--sub)}
  .sp-g{width:480px;height:190px;overflow:visible;margin-top:8px}
  .sp-g .gl{stroke:var(--ink);stroke-width:5;stroke-linejoin:round;stroke-linecap:round}.sp.new .sp-g .gl{stroke:var(--red)}
@@ -505,9 +505,9 @@ h2.split .w>span{display:inline-block;transform:translateY(110%)}
  .sp-hs{display:flex;gap:16px;margin-top:14px}
  .sp-h{width:66px;height:62px;overflow:visible}
  .sp-h path{fill:#EFE9E1;stroke:#C9BFB4;stroke-width:2;transition:fill .35s,stroke .35s}
- .sp-h.on path{fill:var(--red);stroke:var(--red)}
- .sp-h.pop{animation:sphp .55s cubic-bezier(.3,1.6,.5,1)}@keyframes sphp{0%{transform:scale(.3)}60%{transform:scale(1.35)}100%{transform:none}}
- .sp-h.brk{animation:sphb .7s ease}@keyframes sphb{0%{transform:none}20%{transform:translateX(-7px) rotate(-12deg)}40%{transform:translateX(7px) rotate(12deg)}65%{transform:translateY(10px) scale(.8)}100%{transform:none}}
+ .sp-h.hf path{fill:var(--red);stroke:var(--red)}
+ .sp-h.hpop{animation:sphp .55s cubic-bezier(.3,1.6,.5,1)}@keyframes sphp{0%{transform:scale(.3)}60%{transform:scale(1.35)}100%{transform:none}}
+ .sp-h.hbrk{animation:sphb .7s ease}@keyframes sphb{0%{transform:none}20%{transform:translateX(-7px) rotate(-12deg)}40%{transform:translateX(7px) rotate(12deg)}65%{transform:translateY(10px) scale(.8)}100%{transform:none}}
  .sp-hv{margin-top:14px;min-height:76px}.sp-hv b{display:block;font-size:30px;font-weight:800;letter-spacing:-.03em}.sp-hv span{display:block;font-size:20px;font-weight:700;margin-top:4px}.sp.old .sp-hv{color:var(--ink)}.sp.new .sp-hv{color:var(--red)}
  .sp-cap{position:absolute;left:0;right:0;top:626px;text-align:center;font-size:30px;font-weight:700;letter-spacing:-.02em;opacity:0;transform:translateY(16px);transition:all .8s var(--ease)}
  .sp-cap em{font-style:normal;color:var(--red)}.sp.fin .sp-cap{opacity:1;transform:none}
@@ -591,8 +591,8 @@ h2.split .w>span{display:inline-block;transform:translateY(110%)}
  .gt-res .ra b{color:var(--sub)}.gt-res .rb b{color:var(--red);font-size:1.3em}.gt-res .rr{color:var(--mid)}
  .gt-res .rx{background:var(--red);color:#fff;border-radius:999px;padding:8px 22px;font-size:28px;transform:scale(.3) rotate(-12deg)}
  .gt.fin .gt-res>*{opacity:1;filter:none;transform:none}.gt.fin .gt-res .rr{transition-delay:.15s}.gt.fin .gt-res .rb{transition-delay:.3s}
- .gt.fin .gt-res .rx{transition:all .7s .6s cubic-bezier(.3,1.7,.5,1);animation:gtpl 1.6s ease-in-out 1.4s infinite}
- @keyframes gtpl{0%,100%{box-shadow:0 0 0 0 rgba(200,30,30,.4)}50%{box-shadow:0 0 0 16px rgba(200,30,30,0)}}
+ .gt.fin .gt-res .rx{transition:all .7s .6s cubic-bezier(.3,1.7,.5,1)}.on .gt.fin .gt-res .rx{animation:gtpl 1.6s ease-in-out 1.4s infinite}
+ @keyframes gtpl{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
  .gt-end{position:absolute;left:0;right:0;top:575px;text-align:center;font-size:26px;font-weight:700;opacity:0;transform:translateY(14px);transition:all .8s 1s var(--ease)}
  .gt-end b{color:var(--red)}.gt-end small{display:block;font-size:16px;font-weight:500;color:var(--mid);margin-top:6px}
  .gt.fin .gt-end{opacity:1;transform:none}
@@ -1220,24 +1220,24 @@ Object.assign(hooks,{
   const Q=['처음 보는 브랜드인데?','본사를 믿어도 될까?','총 얼마 들지?','우리 동네에서 될까?','직접 보고 싶다','전화하면 계약하라고 할까?'],
    TG=old?[1,5,9,14,19,22]:[1,2,3,4,5,6],V=old?[3,1,1,1,1,0]:[3,4,4,5,5,5],BH=old?150:470,VH=540,
    M={sad:'M88,139 Q100,129 112,139',flat:'M90,135 L110,135',smile:'M86,131 Q100,144 114,131'};
-  const setH=(n,an)=>{hs.forEach((h,i)=>{const was=h.classList.contains('on'),on=i<n;h.classList.toggle('on',on);if(an&&on!==was){h.classList.remove('pop','brk');void h.offsetWidth;h.classList.add(on?'pop':'brk')}});hv.innerHTML=an?'<b>'+n+' / 5</b><span>'+HC[cur]+'</span>':''};let cur=0;const HC=old?['첫인상: 아직 반신반의','불안: 출처 없는 매출에 믿음 뚝','돈: 비용을 찾을 수 없음','내 가게: 설명이 없음','확인: 직접 볼 방법이 없음','결정: 믿음이 바닥']:['첫인상: 아직 반신반의','불안: 폐점률 6.1%에 안심','돈: 비용이 다 보임','내 가게: 운영 방식 확인','확인: 견학 신청 가능','결정: 믿음이 가득'];
+  const setH=(n,an)=>{hs.forEach((h,i)=>{const was=h.classList.contains('hf'),on=i<n;h.classList.toggle('hf',on);if(an&&on!==was){h.classList.remove('hpop','hbrk');void h.offsetWidth;h.classList.add(on?'hpop':'hbrk')}});hv.innerHTML=an?'<b>'+n+' / 5</b><span>'+HC[cur]+'</span>':''};let cur=0;const HC=old?['첫인상: 아직 반신반의','불안: 출처 없는 매출에 믿음 뚝','돈: 비용을 찾을 수 없음','내 가게: 설명이 없음','확인: 직접 볼 방법이 없음','결정: 믿음이 바닥']:['첫인상: 아직 반신반의','불안: 폐점률 6.1%에 안심','돈: 비용이 다 보임','내 가게: 운영 방식 확인','확인: 견학 신청 가능','결정: 믿음이 가득'];
   const scrollTo=n=>{const y=Math.min(0,-(n-1)*BH+(VH-BH)/2-(old?0:0));strip.style.transform=`translateY(${old?y:Math.min(0,-(n-1)*BH)}px)`};
-  const run=()=>{clearT();bd.classList.remove('go','fin','tapd');st.forEach(s=>s.classList.remove('cur','done'));bl.forEach(b=>b.classList.remove('hit'));
+  const run=()=>{clearT();bd.classList.remove('go','fin','tapd');st.forEach(s=>s.classList.remove('nowx','pst'));bl.forEach(b=>b.classList.remove('hit'));
    strip.style.transition='none';strip.style.transform='translateY(0)';void strip.offsetWidth;strip.style.transition='';
-   ct.textContent='1';bub.classList.remove('in','low');bub.textContent='';mo.setAttribute('d',M.flat);hs.forEach(h=>h.classList.remove('pop','brk'));setH(3,false);
+   ct.textContent='1';bub.classList.remove('shw','low');bub.textContent='';mo.setAttribute('d',M.flat);hs.forEach(h=>h.classList.remove('hpop','hbrk'));setH(3,false);
    later(()=>bd.classList.add('go'),150);
    const pts=[];
    Q.forEach((q,i)=>{const t=1400+i*1850;
     later(()=>{scrollTo(TG[i]);
      const t0=performance.now(),from=+ct.textContent||1,to=TG[i],tick=()=>{const p=Math.min(1,(performance.now()-t0)/1000);ct.textContent=Math.round(from+(to-from)*p);if(p<1)timers.push(requestAnimationFrame(tick))};timers.push(requestAnimationFrame(tick));
-     st.forEach((s,j)=>{s.classList.toggle('cur',j===i);s.classList.toggle('done',j<i)});
-     bub.classList.remove('in');later(()=>{bub.textContent=q;bub.classList.toggle('low',old&&i===1);bub.classList.add('in')},250)},t);
+     st.forEach((s,j)=>{s.classList.toggle('nowx',j===i);s.classList.toggle('pst',j<i)});
+     bub.classList.remove('shw');later(()=>{bub.textContent=q;bub.classList.toggle('low',old&&i===1);bub.classList.add('shw')},250)},t);
     later(()=>{bl[TG[i]-1].classList.add('hit');cur=i;setH(V[i],true);
      mo.setAttribute('d',old?(i>=1?M.sad:M.flat):(i>=1?M.smile:M.flat))},t+1050)});
    const te=1400+6*1850;
    if(!old)later(()=>bd.classList.add('tapd'),te-300);
-   later(()=>{st.forEach(s=>{s.classList.remove('cur');s.classList.add('done')});bd.classList.add('fin');bub.classList.remove('in');
-    later(()=>{bub.textContent=old?'…다른 데 알아볼까':'일단 전화해 보자';bub.classList.toggle('low',old);bub.classList.add('in')},300);
+   later(()=>{st.forEach(s=>{s.classList.remove('nowx');s.classList.add('pst')});bd.classList.add('fin');bub.classList.remove('shw');
+    later(()=>{bub.textContent=old?'…다른 데 알아볼까':'일단 전화해 보자';bub.classList.toggle('low',old);bub.classList.add('shw')},300);
     hv.innerHTML=old?'<b>0 / 5</b><span>믿음이 바닥 → 페이지를 닫음 ✕</span>':'<b>5 / 5</b><span>믿음이 가득 → 전화를 검 ☎</span>'},te)};
   bd.onclick=run;run()}
 });
