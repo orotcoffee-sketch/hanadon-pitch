@@ -138,6 +138,14 @@ h2{font-size:clamp(28px,min(3.6vw,6vh),58px)}
 .s4 h1{font-size:clamp(44px,min(8vw,13vh),150px)}
 /* S5 persona */
 .s5 .body{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center}
+.phead{text-align:center;display:grid;justify-items:center;gap:4px}
+.phead h2{font-size:clamp(22px,min(2.4vw,4vh),38px)}
+.age{display:grid;justify-items:center;line-height:1}
+.age .num{font-size:clamp(90px,min(12vw,20vh),190px);color:var(--red);letter-spacing:-.05em}
+.age .num small{font-size:.32em;color:var(--ink);margin-left:.04em;letter-spacing:0}
+.age em{font-style:normal;font-weight:700;font-size:clamp(15px,1.4vw,20px);color:var(--mut);margin-top:6px}
+.s5 .who svg{width:clamp(90px,9vw,140px)}
+.s5 .bub{padding:10px 18px}
 .who{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,2vw,28px);align-items:center}
 .who svg{width:clamp(110px,13vw,190px);height:auto}
 .who h3{margin:0;font-size:clamp(24px,2.4vw,36px);letter-spacing:-.02em}
@@ -656,11 +664,11 @@ h2{font-size:clamp(28px,min(3.6vw,6vh),58px)}
 <!-- 5 -->
 <section class="s s5" aria-label="5. 페르소나">
   <div class="tag">보는 사람</div>
-  <div><h2 class="rv">이 페이지를 여는 사람이 이런 분이라면?</h2></div>
+  <div class="phead"><h2 class="rv">이 페이지를 여는 사람이 이런 분이라면?</h2><div class="age rv" style="--d:.2s"><span class="num"><span data-count="52">52</span><small>세</small></span><em>우리가 그린 예비 창업주</em></div></div>
   <div class="body">
     <div class="who rv" style="--d:.1s">
       <svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="78" fill="#f4f4f2"/><path d="M28 150c6-32 26-48 52-48s46 16 52 48z" fill="#111"/><circle cx="80" cy="66" r="30" fill="#f2c6a8"/><path d="M50 60c2-20 16-30 32-30 18 0 30 12 30 28-8-8-22-12-36-10-12 2-20 6-26 12z" fill="#555"/><rect x="62" y="64" width="14" height="9" rx="3" fill="none" stroke="#111" stroke-width="2.5"/><rect x="84" y="64" width="14" height="9" rx="3" fill="none" stroke="#111" stroke-width="2.5"/><path d="M76 68h8" stroke="#111" stroke-width="2.5"/><path d="M72 86q8 5 16 0" stroke="#111" stroke-width="2.5" fill="none"/><path d="M66 104l14 14 14-14" fill="#e4002b"/></svg>
-      <div><h3>김 씨, 52세</h3><p class="lead" style="margin-top:4px">퇴직을 앞두고 첫 가게를 준비 중</p><span class="tagx">예비 창업주 조사로 만든 가상 인물</span></div>
+      <div><h3>김 씨</h3><p class="lead" style="margin-top:4px">퇴직을 앞두고 첫 가게를 준비 중</p><span class="tagx">예비 창업주 조사로 만든 가상 인물</span></div>
       <div class="facts">
         <div><b>7~12개월</b><span>준비 기간</span></div>
         <div><b>여러 브랜드</b><span>비교한 뒤 결정</span></div>
