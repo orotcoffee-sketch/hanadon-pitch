@@ -539,6 +539,35 @@ h2{font-size:clamp(28px,min(3.6vw,6vh),58px)}
 .hcap .pair{font-size:clamp(48px,min(5.2vw,12vh),100px)}
 .s .bigq,.s .sr{position:absolute!important}
 .hcap .gain{font-size:clamp(16px,1.4vw,21px)}
+/* ===== S5 persona crowd ===== */
+.s5{grid-template-rows:auto 1fr}
+.s5 .phead{position:relative;z-index:3}
+.age em i{display:block;font-style:normal;font-weight:500;font-size:12px;margin-top:4px}
+.crowd{position:relative;display:block;min-height:0}
+.pp{position:absolute;left:50%;top:62%;width:20px;height:20px;margin:-10px 0 0 -10px;opacity:0;scale:.2;transition:left 1.5s cubic-bezier(.4,0,.2,1) var(--dl),top 1.5s cubic-bezier(.4,0,.2,1) var(--dl),opacity .4s var(--d0),scale .5s cubic-bezier(.3,1.6,.5,1) var(--d0);z-index:2}
+.pp::before{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--ink);z-index:1}
+.pp::after{content:"";position:absolute;left:-3px;right:-3px;top:5px;height:10px;border-radius:50%;background:#bdbdbd}
+.pp.hot::before{background:var(--red)}
+.pp.hot::after{background:#ffb3c0}
+.s5.p2 .pp{opacity:1;scale:1}
+.s5.p4 .pp i{position:absolute;inset:0}
+.s5.p4 .pp{animation:runb .32s ease-in-out infinite alternate}
+.s5.p5 .pp{animation:none}
+.s5.p5 .pp.hot{animation:mill var(--mt) ease-in-out infinite alternate}
+@keyframes runb{to{translate:0 -3px}}
+@keyframes mill{0%{translate:0 0}50%{translate:var(--jx) var(--jy)}100%{translate:calc(var(--jx)*-1) calc(var(--jy)*.6)}}
+.note{position:absolute;width:min(30%,380px);display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;align-items:center;padding:12px 16px;border-radius:18px;background:rgba(255,255,255,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1.5px solid var(--line);box-shadow:0 18px 40px -20px rgba(0,0,0,.35);opacity:0;transform:translateY(-16px) scale(.9);transition:opacity .4s,transform .6s cubic-bezier(.3,1.5,.5,1),background .5s,color .5s,border-color .5s,box-shadow .5s;z-index:1}
+.note .ic{grid-row:1/3;width:40px;height:40px;border-radius:12px;background:var(--ink);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center}
+.note b{font-size:clamp(15px,1.4vw,21px);letter-spacing:-.02em}
+.note small{font-size:12px;color:var(--mut);font-weight:700}
+.note.show{opacity:1;transform:none}
+.q0{left:0;top:2%}.q1{right:0;top:2%}.q2{left:0;bottom:8%}.q3{right:0;bottom:8%}
+.note.hot{background:var(--ink);color:#fff;border-color:var(--ink);transform:scale(1.15);z-index:3;box-shadow:0 0 0 6px rgba(228,0,43,.25),0 30px 60px -20px rgba(228,0,43,.6);transform-origin:left top}
+.note.hot .ic{background:var(--red)}
+.note.hot small{color:#ff8fa3}
+.note.dim{opacity:.45}
+.cap{position:absolute;left:0;right:0;bottom:0;margin:0;text-align:center;font-size:13px;color:var(--mut);font-weight:600;opacity:0;transition:opacity .6s}
+.s5.p5 .cap{opacity:1}
 /* narrow screens: stack, let a slide scroll inside */
 @media (max-width:760px){
   .s{overflow-y:auto;padding:56px 18px 92px;grid-template-rows:auto auto}
@@ -557,6 +586,7 @@ h2{font-size:clamp(28px,min(3.6vw,6vh),58px)}
   .s14c .body{grid-template-rows:auto}
   .crow{grid-template-columns:minmax(0,1fr);gap:8px}.ca{display:none}
   .hero{grid-template-columns:minmax(0,1fr);justify-items:center}
+  .crowd{min-height:560px}.note{width:46%}.q0,.q1{top:0}.q2,.q3{bottom:40px}
   .ring{left:50%}
   .src{position:static;margin-top:8px}
   .bgw{font-size:60vw}
@@ -662,30 +692,17 @@ h2{font-size:clamp(28px,min(3.6vw,6vh),58px)}
 </section>
 
 <!-- 5 -->
-<section class="s s5" aria-label="5. 페르소나">
+<section class="s s5" data-run="persona" aria-label="5. 페르소나">
   <div class="tag">보는 사람</div>
-  <div class="phead"><h2 class="rv">이 페이지를 여는 사람이 이런 분이라면?</h2><div class="age rv" style="--d:.2s"><span class="num"><span data-count="52">52</span><small>세</small></span><em>우리가 그린 예비 창업주</em></div></div>
-  <div class="body">
-    <div class="who rv" style="--d:.1s">
-      <svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="78" fill="#f4f4f2"/><path d="M28 150c6-32 26-48 52-48s46 16 52 48z" fill="#111"/><circle cx="80" cy="66" r="30" fill="#f2c6a8"/><path d="M50 60c2-20 16-30 32-30 18 0 30 12 30 28-8-8-22-12-36-10-12 2-20 6-26 12z" fill="#555"/><rect x="62" y="64" width="14" height="9" rx="3" fill="none" stroke="#111" stroke-width="2.5"/><rect x="84" y="64" width="14" height="9" rx="3" fill="none" stroke="#111" stroke-width="2.5"/><path d="M76 68h8" stroke="#111" stroke-width="2.5"/><path d="M72 86q8 5 16 0" stroke="#111" stroke-width="2.5" fill="none"/><path d="M66 104l14 14 14-14" fill="#e4002b"/></svg>
-      <div><h3>김 씨</h3><p class="lead" style="margin-top:4px">퇴직을 앞두고 첫 가게를 준비 중</p><span class="tagx">예비 창업주 조사로 만든 가상 인물</span></div>
-      <div class="facts">
-        <div><b>7~12개월</b><span>준비 기간</span></div>
-        <div><b>여러 브랜드</b><span>비교한 뒤 결정</span></div>
-        <div><b>유튜브 · 네이버</b><span>정보를 찾는 곳</span></div>
-      </div>
-    </div>
-    <div>
-      <div class="bubbles">
-        <div class="bub top rv" style="--d:.3s">"본사를 믿어도 될까?"<small>공감 18,485</small></div>
-        <div class="bub rv" style="--d:.45s">"점주들 실제 얘기가 듣고 싶다"<small>17,779</small></div>
-        <div class="bub rv" style="--d:.6s">"매출 말고, 실제로 남는 돈은?"<small>9,706</small></div>
-        <div class="bub rv" style="--d:.75s">"숨은 비용은 없나?"<small>7,240</small></div>
-      </div>
-      <div class="bigstat rv" style="--d:.95s"><span class="num">78.5%</span><span>인테리어·설비비가 예상보다 오르면<br>그 브랜드를 포기</span></div>
-    </div>
+  <div class="phead"><h2 class="rv">이 페이지를 여는 사람이 이런 분이라면?</h2><div class="age rv" style="--d:.2s"><span class="num"><span data-count="52">52</span><small>세</small></span><em>퇴직을 앞두고 첫 가게를 준비하는 김 씨 <i>예비 창업주 조사로 만든 가상 인물</i></em></div></div>
+  <div class="body crowd" id="crowd">
+    <div class="note q0" data-q="0"><span class="ic">댓글</span><b>"본사를 믿어도 될까?"</b><small>공감 18,485</small></div>
+    <div class="note q1" data-q="1"><span class="ic">댓글</span><b>"점주들 실제 얘기가 듣고 싶다"</b><small>공감 17,779</small></div>
+    <div class="note q2" data-q="2"><span class="ic">댓글</span><b>"매출 말고, 실제로 남는 돈은?"</b><small>공감 9,706</small></div>
+    <div class="note q3" data-q="3"><span class="ic">댓글</span><b>"숨은 비용은 없나?"</b><small>공감 7,240</small></div>
+    <p class="cap">사람 1명 ≈ 공감 약 900개 · 가장 많이 몰린 걱정부터 답합니다</p>
   </div>
-  <div class="src">자료 · 유튜브 창업 영상 76개 댓글 2,647개 분류(2026.11.30, 주제별 좋아요 합) · 마이프차 2025·2026 창업 트렌드 리포트</div>
+  <div class="src">자료 · 유튜브 창업 영상 76개 댓글 2,647개 분류(2026.11.30, 주제별 좋아요 합) · 사람 수는 공감 수 비율대로 60명으로 환산</div>
 </section>
 
 <!-- 6 -->
@@ -1100,7 +1117,44 @@ h2{font-size:clamp(28px,min(3.6vw,6vh),58px)}
   // one fix flow
   const s13x = document.querySelector(".s13x");
   const fix = () => { phase(s13x, 1); later(4200, () => phase(s13x, 2)); later(8600, () => phase(s13x, 3)); later(12400, fix); };
-  const runs = { tour: () => tourStep(0), demo, ask, fix };
+  // persona: 52 → little people → four worries pop up → people run to them in proportion
+  const crowdEl = document.getElementById("crowd"), s5 = document.querySelector(".s5");
+  const Q = [21, 20, 11, 8];
+  const people = [];
+  Q.forEach((n, q) => { for (let j = 0; j < n; j++) people.push(q); });
+  people.forEach((q, i) => {
+    const d = document.createElement("i"); d.className = "pp"; d.dataset.q = q;
+    const a = (i * 137.5) * Math.PI / 180, r = 2 + Math.sqrt(i) * 1.6;
+    d.dataset.sx = 50 + Math.cos(a) * r * 1.1; d.dataset.sy = 52 + Math.sin(a) * r * 1.4;
+    d.style.setProperty("--d0", (i * 18) + "ms"); d.style.setProperty("--dl", (Math.random() * 500) + "ms");
+    d.style.setProperty("--jx", ((Math.random() - .5) * 26).toFixed(1) + "px"); d.style.setProperty("--jy", ((Math.random() - .5) * 20).toFixed(1) + "px");
+    d.style.setProperty("--mt", (.5 + Math.random() * .6).toFixed(2) + "s");
+    crowdEl.appendChild(d);
+  });
+  const pps = [...crowdEl.querySelectorAll(".pp")], notes = [...crowdEl.querySelectorAll(".note")];
+  // where each crowd gathers: beside its note, toward the middle; bigger crowds spread wider
+  const spot = [[43, 22], [57, 22], [43, 78], [57, 78]];
+  const persona = () => {
+    s5.classList.remove("p2", "p4", "p5"); notes.forEach(n => n.classList.remove("show", "hot", "dim"));
+    pps.forEach(p => { p.classList.remove("hot"); p.style.left = p.dataset.sx + "%"; p.style.top = p.dataset.sy + "%"; });
+    later(1300, () => s5.classList.add("p2"));
+    notes.forEach((n, i) => later(2700 + i * 420, () => n.classList.add("show")));
+    later(4700, () => {
+      s5.classList.add("p4");
+      const seen = [0, 0, 0, 0];
+      pps.forEach(p => {
+        const q = +p.dataset.q, k = seen[q]++, ang = k * 2.4, rad = 1.2 + Math.sqrt(k) * 2.1;
+        p.style.left = (spot[q][0] + Math.cos(ang) * rad * (q % 2 ? 1 : -1) * .9 + (q % 2 ? 6 : -6)) + "%";
+        p.style.top = (spot[q][1] + Math.sin(ang) * rad * 1.5) + "%";
+      });
+    });
+    later(6900, () => {
+      s5.classList.add("p5");
+      pps.forEach(p => p.classList.toggle("hot", p.dataset.q === "0"));
+      notes.forEach((n, i) => { n.classList.toggle("hot", i === 0); n.classList.toggle("dim", i > 1); });
+    });
+  };
+  const runs = { tour: () => tourStep(0), demo, ask, fix, persona };
   const enter = { 0: s1, 1: s2 };
 
   const io = new IntersectionObserver((ents) => {
