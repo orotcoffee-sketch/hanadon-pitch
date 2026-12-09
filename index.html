@@ -513,6 +513,7 @@ h2.split .w>span{display:inline-block;transform:translateY(110%)}
  .sp-ph,.sp-me{transition:opacity .5s ease}
  .sp.fl .sp-ph,.sp.fl .sp-me,.sp.ff .sp-ph,.sp.fp .sp-hl,.sp.fp .sp-hs,.sp.fp .sp-hv{opacity:.28}
  .sp-hl,.sp-hs,.sp-hv{transition:opacity .5s ease}
+ .sp.fin .sp-s .nm{font-size:25px}.sp.fin .sp-s .nm span{font-size:20px}.sp.fin .sp-s .sv{font-size:22px;max-height:60px}.sp.fin .sp-s{opacity:1;padding:8px 16px}
  .sp-ph{position:absolute;left:640px;top:0;width:340px;height:600px}
  .sp-fr{position:absolute;inset:0;overflow:visible;z-index:3;pointer-events:none}
  .sp-fr rect{fill:none;stroke:var(--ink);stroke-width:5;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s var(--ease)}
@@ -1307,7 +1308,7 @@ Object.assign(hooks,{
    ct.textContent='1';bub.classList.remove('shw','low');bub.textContent='';mo.setAttribute('d',M.flat);hs.forEach(h=>h.classList.remove('hpop','hbrk'));setH(3,false);
    later(()=>bd.classList.add('go'),150);
    const pts=[];
-   const S=4600,L0=1200,SAY=1500,PH=2500,RES=3600;
+   const S=4800,L0=1200,SAY=1300,PH=2000,RES=3000;
    Q.forEach((q,i)=>{const t=L0+i*S;
     later(()=>{st.forEach((s,j)=>{s.classList.toggle('nowx',j===i);s.classList.toggle('pst',j<i);s.classList.remove('ans')});
      bd.classList.remove('ff','fp');bd.classList.add('fl');bub.classList.remove('shw')},t);
